@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+no_ml_env/
+
+# Generated figures / outputs (reproducible from code)
+*.png
+*.jpg
+*.svg
+
+# Documents / logs (not source)
+*.pdf
+SUGGESTIONS_LOG*.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
