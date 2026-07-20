@@ -14,6 +14,10 @@ no_ml_env/
 *.png
 *.jpg
 *.svg
+# ...but keep the curated figures under docs/
+!docs/*.png
+!docs/*.jpg
+!docs/*.svg
 
 # Documents / logs (not source)
 *.pdf
