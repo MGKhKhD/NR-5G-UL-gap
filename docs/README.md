@@ -10,3 +10,4 @@ reproducible by running the corresponding functions in the source modules.
 | ![QAM constellations](qam_constellations.png)<br>`qam_constellations.png` | `dpd_analysis_basic.show_constellation()` | The 4/16/32/64/128/256-QAM constellations (square and cross). |
 | ![Pulse-shaping filters](pulse_shaping_filters.png)<br>`pulse_shaping_filters.png` | `pulse_shaping.draw()` | Impulse and magnitude responses of the RRC / RC / Gaussian / sinc filters. |
 | ![Power-cal comparison](fig_powercal_compare.png)<br>`fig_powercal_compare.png` | `dpd_power_calibration_test.py` | Comparison of power-calibration modes (none / sequential / interleaved). |
+| ![OpenDPD fit](fig_opendpd_fit.png)<br>`fig_opendpd_fit.png` | `dpd_opendpd_fit.py` | NMSE ranking of the PA models (memory polynomial, GMP, Saleh, Rapp) fit to the real OpenDPD DPA_200MHz measured dataset. |

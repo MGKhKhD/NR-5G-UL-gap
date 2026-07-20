@@ -33,6 +33,8 @@ headroom, PAPR, and model complexity limit how well each gap can calibrate.
 | `dpd_core.py` | Shared core components (PA, observation receiver, feature builder, DPD estimator, metrics) factored out for reuse. |
 | `dpd_analysis.py` | Pluggable analysis add-ons: PSD/ACLR, PAPR sweep, AM/AM & AM/PM curves, a toy beam sweep. |
 | `pa_models.py` | Generic PA-model framework (memory polynomial, GMP, Saleh, Rapp) with injected parameters and optional thermal drift. |
+| `pa_fitting.py` | Fitting layer for `pa_models` — least-squares (linear-in-parameters) or scipy nonlinear fit, NMSE metric, and model-structure selection by held-out NMSE. |
+| `dpd_opendpd_fit.py` | Fits the PA models to the real **OpenDPD** DPA_200MHz measured dataset and ranks them by test NMSE (auto-downloads the data on first run). |
 | `pulse_shaping.py` | Pulse-shaping filters (RRC / RC / Gaussian / sinc) with a `draw()` to compare impulse and magnitude responses. |
 | `power_amplifier_pulse_shaping.py` | The UL-gap simulation driven by realistic pulse shaping, to see how PAPR affects DPD. |
 | `dpd_AGC.py` | Adaptive full-scale (AGC) observation receiver with a finite settling window. |
@@ -45,11 +47,20 @@ headroom, PAPR, and model complexity limit how well each gap can calibrate.
 
 - Python 3.10+
 - `numpy`
-- `matplotlib` (only needed for the plotting / `run_1`, `run_2`, `draw`, `show_constellation`)
+- `matplotlib` (for the plotting / `run_1`, `run_2`, `draw`, `show_constellation`)
+- `scipy` (for the nonlinear PA fits in `pa_fitting.py` / `dpd_opendpd_fit.py`)
 
 ```bash
-pip install numpy matplotlib
+pip install numpy matplotlib scipy
 ```
+
+## Data / attribution
+
+`dpd_opendpd_fit.py` uses the **OpenDPD** DPA_200MHz measured dataset
+(10-carrier LTE, 200 MHz, 64-QAM) from
+[lab-emi/OpenDPD](https://github.com/lab-emi/OpenDPD) (Apache-2.0). It is
+auto-downloaded into `opendpd_data/` on first run and is **not** committed to
+this repository.
 
 ## Quick start
 

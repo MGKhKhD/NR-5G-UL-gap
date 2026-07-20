@@ -23,6 +23,9 @@ no_ml_env/
 *.pdf
 SUGGESTIONS_LOG*.md
 
+# Third-party datasets (auto-downloaded by dpd_opendpd_fit.py on first run)
+opendpd_data/
+
 # OS / editor
 .DS_Store
 Thumbs.db
